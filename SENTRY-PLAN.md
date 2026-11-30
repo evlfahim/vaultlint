@@ -27,7 +27,7 @@ TypeScript + Node (core as a library, CLI via commander, local web dashboard via
 Obsidian plugin: the core is a plain TypeScript library with no Obsidian imports, so the plugin wraps it in a thin Obsidian vault-adapter (reads/writes notes, status bar, hover fixes); CLI and web UI reuse the same core
 
 ## Steps
-- [ ] 1. Set up npm project: package.json, tsconfig, vitest, eslint; run `npm test` green on a sample fixture vault
+- [x] 1. Set up npm project: package.json, tsconfig, vitest, eslint; run `npm test` green on a sample fixture vault
 - [ ] 2. Implement core vault parser: scan .md files, extract frontmatter, H1, wikilinks/embeds, aliases; unit-test on fixtures
 - [ ] 3. Implement link-graph analysis: broken wikilinks, unresolved embeds, orphan notes; unit-test with fixture vault
 - [ ] 4. Implement frontmatter validation: required fields, types, per-folder schema rules; unit-test
