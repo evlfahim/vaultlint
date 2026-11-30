@@ -29,7 +29,7 @@ Obsidian plugin: the core is a plain TypeScript library with no Obsidian imports
 ## Steps
 - [x] 1. Set up npm project: package.json, tsconfig, vitest, eslint; run `npm test` green on a sample fixture vault
 - [x] 2. Implement core vault parser: scan .md files, extract frontmatter, H1, wikilinks/embeds, aliases; unit-test on fixtures
-- [ ] 3. Implement link-graph analysis: broken wikilinks, unresolved embeds, orphan notes; unit-test with fixture vault
+- [x] 3. Implement link-graph analysis: broken wikilinks, unresolved embeds, orphan notes; unit-test with fixture vault
 - [ ] 4. Implement frontmatter validation: required fields, types, per-folder schema rules; unit-test
 - [ ] 5. Implement duplicate title detection (filename and H1); unit-test
 - [ ] 6. Implement fix engine: one-click fixes for missing frontmatter, duplicate titles, broken-link suggestions; unit-test
