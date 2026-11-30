@@ -3,3 +3,4 @@ export * from './parser.js';
 export * from './graph.js';
 export * from './validate.js';
 export * from './titles.js';
+export * from './fix.js';

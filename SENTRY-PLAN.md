@@ -32,7 +32,7 @@ Obsidian plugin: the core is a plain TypeScript library with no Obsidian imports
 - [x] 3. Implement link-graph analysis: broken wikilinks, unresolved embeds, orphan notes; unit-test with fixture vault
 - [x] 4. Implement frontmatter validation: required fields, types, per-folder schema rules; unit-test
 - [x] 5. Implement duplicate title detection (filename and H1); unit-test
-- [ ] 6. Implement fix engine: one-click fixes for missing frontmatter, duplicate titles, broken-link suggestions; unit-test
+- [x] 6. Implement fix engine: one-click fixes for missing frontmatter, duplicate titles, broken-link suggestions; unit-test
 - [ ] 7. Build CLI: `vaultlint scan <vault>` with text/JSON/SARIF output and `--fix`; verify on fixture vault
 - [ ] 8. Build local web dashboard: static page + tiny Node server showing issues grouped by type with one-click fix buttons; verify in browser
 - [ ] 9. Add config file support (.vaultlint.json) with per-folder overrides; verify CLI and dashboard respect it
