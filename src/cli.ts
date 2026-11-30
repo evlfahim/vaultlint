@@ -6,6 +6,7 @@ import { analyzeGraph } from './graph.js';
 import { validateFrontmatter } from './validate.js';
 import { analyzeTitles } from './titles.js';
 import { generateFixes, applyFix } from './fix.js';
+import { startServer } from './server.js';
 import { VERSION } from './index.js';
 
 interface Issue {
@@ -94,6 +95,19 @@ program
       if (opts.fix) console.log(`Applied ${fixes.length} fix(es).`);
     }
     process.exit(issues.length > 0 ? 1 : 0);
+  });
+
+program
+  .command('serve')
+  .description('Start local web dashboard')
+  .argument('<vault>', 'path to vault root')
+  .option('--port <port>', 'port to listen on', '4173')
+  .action(async (vaultPath: string, opts: { port: string }) => {
+    if (!existsSync(vaultPath)) { console.error(`Vault not found: ${vaultPath}`); process.exit(2); }
+    const { fileURLToPath } = await import('node:url');
+    const { dirname, join } = await import('node:path');
+    const publicDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
+    await startServer(vaultPath, parseInt(opts.port, 10), publicDir);
   });
 
 program.parseAsync(process.argv);
