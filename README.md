@@ -1,6 +1,28 @@
 # VaultLint
 
-Offline, Obsidian-aware vault linter. Maps the whole link graph of a markdown vault — broken wikilinks, unresolved embeds, orphan notes, missing/invalid frontmatter, duplicate titles — with one-click fixes. Runs as a CLI, a local web dashboard, or an Obsidian plugin from one shared core. No network, no accounts, no paid services.
+Offline, Obsidian-aware vault linter: map your whole link graph — broken wikilinks, unresolved embeds, orphan notes, missing frontmatter, duplicate titles — with one-click fixes. One shared core powers a CLI, a local web dashboard, and an Obsidian plugin. No network, no accounts, no paid services.
+
+## Why VaultLint?
+
+Generic markdown linters check a single file at a time. VaultLint understands Obsidian-style vaults — the graph of notes, links, and frontmatter — and fixes the structure, not just the style.
+
+| Tool | Vault-level graph | One-click fixes | Offline | CLI + web + plugin |
+| --- | --- | --- | --- | --- |
+| VaultLint | ✅ links, embeds, orphans, titles, frontmatter | ✅ | ✅ | ✅ |
+| obsidian-rumdl | ❌ style rules only | ❌ | ✅ | CLI |
+| obsidian-markdown-lint-mcp-server | ❌ per-file | ❌ | ✅ | MCP server |
+| wiki-langGraph | ⚠️ heavy LLM pipeline | ❌ | ❌ | pipeline |
+| mathjax-linter | ❌ single-purpose | ❌ | ✅ | CLI |
+
+## Features
+
+- **Wikilink graph analysis** — broken `[[wikilinks]]` (with ranked suggestions), unresolved `![[embeds]]`, orphan notes with no inbound links.
+- **Frontmatter validation** — required fields, per-field types, and per-folder schema rules.
+- **Duplicate title detection** — duplicate filenames across folders and duplicate H1s (case/whitespace-insensitive).
+- **One-click fixes** — insert missing frontmatter, append missing required fields, rename duplicate titles, rewrite broken links to the top suggestion.
+- **Offline-first** — pure local scan, no network, no accounts.
+- **Three front-ends, one core** — CLI (text/JSON/SARIF), local web dashboard with clickable fixes, and an Obsidian plugin with status-bar count and hover fixes.
+- **Config file** — `.vaultlint.json` with global and per-folder overrides.
 
 ## Install
 
@@ -11,7 +33,9 @@ npm run build
 
 This builds the core library (`dist/`) and the Obsidian plugin bundle (`plugin/main.js`). The `vaultlint` binary is available via `npm link` or `npx vaultlint` after install.
 
-## CLI
+## Run
+
+### CLI
 
 ```sh
 vaultlint scan <vault>                 # text report (grouped by kind)
@@ -23,7 +47,7 @@ vaultlint serve <vault> [--port 4173]  # local web dashboard
 
 Exit codes: `0` no issues, `1` issues found, `2` vault not found.
 
-## Web dashboard
+### Web dashboard
 
 ```sh
 vaultlint serve /path/to/vault --port 4173
@@ -31,7 +55,7 @@ vaultlint serve /path/to/vault --port 4173
 
 Open http://localhost:4173 — issues are grouped by type with path:line, and each fix is a one-click button that re-renders the report after applying.
 
-## Obsidian plugin
+### Obsidian plugin
 
 The plugin is a thin adapter over the shared core (`plugin/main.ts`). To install:
 
@@ -81,7 +105,7 @@ Place a `.vaultlint.json` in the vault root. Both the CLI and the dashboard load
 - Rename duplicate H1s (folder suffix) and duplicate filenames (`<name>-<folder>.md`).
 - Rewrite broken links to the top suggestion.
 
-## Development
+## Tests
 
 ```sh
 npm test          # vitest
