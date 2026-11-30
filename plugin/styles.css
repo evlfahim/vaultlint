@@ -1,0 +1,4 @@
+.vaultlint-status { cursor: pointer; }
+.vaultlint-issues { list-style: none; padding-left: 0; }
+.vaultlint-issues li { margin: 4px 0; }
+.vaultlint-fixes { margin-top: 12px; }

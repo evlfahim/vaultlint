@@ -1,0 +1,8 @@
+{
+  "id": "vaultlint",
+  "name": "VaultLint",
+  "version": "0.1.0",
+  "description": "Offline vault linter: broken links, orphans, frontmatter, duplicate titles",
+  "author": "VaultLint",
+  "isDesktopOnly": true
+}

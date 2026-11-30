@@ -36,5 +36,5 @@ Obsidian plugin: the core is a plain TypeScript library with no Obsidian imports
 - [x] 7. Build CLI: `vaultlint scan <vault>` with text/JSON/SARIF output and `--fix`; verify on fixture vault
 - [x] 8. Build local web dashboard: static page + tiny Node server showing issues grouped by type with one-click fix buttons; verify in browser
 - [x] 9. Add config file support (.vaultlint.json) with per-folder overrides; verify CLI and dashboard respect it
-- [ ] 10. Write Obsidian plugin wrapper: thin adapter over the core, status-bar issue count and hover fixes; verify with `npm run build`
+- [x] 10. Write Obsidian plugin wrapper: thin adapter over the core, status-bar issue count and hover fixes; verify with `npm run build`
 - [ ] 11. Write README: install, run CLI/dashboard, how to turn it into an Obsidian plugin, config reference; final `npm test` and `npm run build` green
