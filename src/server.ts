@@ -6,6 +6,7 @@ import { analyzeGraph } from './graph.js';
 import { validateFrontmatter } from './validate.js';
 import { analyzeTitles } from './titles.js';
 import { generateFixes, applyFix } from './fix.js';
+import { loadConfig } from './config.js';
 
 export interface Issue {
   kind: string;
@@ -15,9 +16,10 @@ export interface Issue {
 }
 
 export function collectReport(vaultPath: string) {
+  const config = loadConfig(vaultPath);
   const vault = scanVault(vaultPath);
   const graph = analyzeGraph(vault);
-  const frontmatter = validateFrontmatter(vault);
+  const frontmatter = validateFrontmatter(vault, config.frontmatter ?? {});
   const titles = analyzeTitles(vault);
   const issues: Issue[] = [];
   for (const b of graph.brokenLinks) {

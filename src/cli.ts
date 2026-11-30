@@ -8,6 +8,7 @@ import { analyzeTitles } from './titles.js';
 import { generateFixes, applyFix } from './fix.js';
 import { startServer } from './server.js';
 import { VERSION } from './index.js';
+import { loadConfig } from './config.js';
 
 interface Issue {
   kind: string;
@@ -17,9 +18,10 @@ interface Issue {
 }
 
 function collectIssues(vaultPath: string) {
+  const config = loadConfig(vaultPath);
   const vault = scanVault(vaultPath);
   const graph = analyzeGraph(vault);
-  const frontmatter = validateFrontmatter(vault);
+  const frontmatter = validateFrontmatter(vault, config.frontmatter ?? {});
   const titles = analyzeTitles(vault);
   const issues: Issue[] = [];
   for (const b of graph.brokenLinks) {

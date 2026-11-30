@@ -5,3 +5,4 @@ export * from './validate.js';
 export * from './titles.js';
 export * from './fix.js';
 export * from './server.js';
+export * from './config.js';
